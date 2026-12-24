@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+    <h2>🏥 MediCare</h2>
+
+    <a href="dashboard.html">📊 Dashboard</a>
+
+    <a href="patient.html">👥 Patients</a>
+
+    <a href="doctor.html">🩺 Doctors</a>
+
+    <a href="test-report.html">📋 Test Reports</a>
+
+    <a href="#" onclick="logout()">🚪 Logout</a>
+</div>
+
+    <div class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to Magura 250 Bed General Hospital Management System</p>
+            </div>
+            <div class="admin">👤 Admin</div>
+        </header>
+
+        <section class="cards">
+
+            <div class="stat-card">
+                <h3>Total Patients</h3>
+                <h2 id="totalPatients">0</h2>
+                <p>Registered Patients</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Doctors</h3>
+                <h2 id="totalDoctors">0</h2>
+                <p>Available Doctors</p>
+            </div> 
+
+            <div class="stat-card">
+                <h3>Appointments</h3>
+                <h2>25</h2>
+                <p>Total Appointments</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Departments</h3>
+                <h2>08</h2>
+                <p>Hospital Departments</p>
+            </div>
+
+        </section>
+
+        <section class="table-section">
+            <div class="section-heading">
+                <h2>Recent Patients</h2>
+                <a href="patient.html">View All</a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentPatients"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

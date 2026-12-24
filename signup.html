@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Sign Up</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+
+    <div class="login-container">
+        <div class="hospital-icon">🏥</div>
+
+        <h1>Create Account</h1>
+        <p class="subtitle">Hospital Admin Registration</p>
+
+        <form id="signupForm">
+
+            <label>Full Name</label>
+            <input type="text" id="adminName"
+                   placeholder="Enter full name" required>
+
+            <label>Username</label>
+            <input type="text" id="newUsername"
+                   placeholder="Create username" required>
+
+            <label>Email Address</label>
+            <input type="email" id="adminEmail"
+                   placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input type="password" id="newPassword"
+                   placeholder="Create password"
+                   minlength="6" required>
+
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword"
+                   placeholder="Confirm password" required>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p id="signupMessage"></p>
+
+        <p style="margin-top:20px">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

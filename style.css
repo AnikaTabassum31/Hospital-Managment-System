@@ -1,0 +1,418 @@
+
+/* GENERAL DESIGN */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #263445;
+}
+
+h1, h2, h3 {
+    color: #164e75;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+/* LOGIN PAGE */
+
+.login-body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #075985, #38bdf8);
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.hospital-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.login-container h1 {
+    font-size: 25px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin: 10px 0 25px;
+}
+
+.login-container label,
+.form-section label {
+    display: block;
+    text-align: left;
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.login-container input,
+.form-section input,
+.form-section select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 2px rgba(2,132,199,0.1);
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    background: #0284c7;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+.login-container button {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.demo-info {
+    margin-top: 20px;
+    background: #e0f2fe;
+    padding: 12px;
+    border-radius: 7px;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+#loginMessage {
+    color: #dc2626;
+    margin-top: 12px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    width: 235px;
+    height: 100vh;
+    background: #075985;
+    padding: 25px 15px;
+    color: white;
+    top: 0;
+    left: 0;
+}
+
+.sidebar h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #0284c7;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left: 235px;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.topbar p {
+    color: #64748b;
+    margin-top: 7px;
+}
+
+.admin {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+}
+
+/* DASHBOARD CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    border-left: 5px solid #0284c7;
+}
+
+.stat-card h3 {
+    font-size: 16px;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    margin: 15px 0;
+    color: #0284c7;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* PATIENT FORM */
+
+.form-section,
+.table-section {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.form-section h2,
+.table-section h2 {
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.form-section button {
+    margin-top: 22px;
+}
+
+.cancel-btn {
+    background: #64748b;
+    margin-left: 8px;
+}
+
+/* TABLE */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.section-heading a {
+    color: #0284c7;
+    text-decoration: none;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+}
+
+th, td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 14px;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+.search-box {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    max-width: 260px;
+    width: 100%;
+}
+
+.action-btn {
+    padding: 7px 10px;
+    margin: 3px;
+    font-size: 12px;
+}
+
+.edit-btn {
+    background: #0d9488;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+#emptyMessage {
+    text-align: center;
+    color: #64748b;
+    margin-top: 20px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 12px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 10px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 24px;
+    }
+}
+/* NEW PAGES DESIGN */
+
+/* SIGN UP */
+
+.login-container a {
+    color: #0284c7;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#signupMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* DOCTOR AND REPORT TABLE */
+
+#doctorEmptyMessage,
+#reportEmptyMessage {
+    text-align: center;
+    color: #64748b;
+    margin-top: 20px;
+}
+
+#doctorList td,
+#reportList td {
+    vertical-align: middle;
+}
+
+.status-completed {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.status-pending {
+    color: #d97706;
+    font-weight: bold;
+}
+
+/* BUTTONS */
+
+.form-section button {
+    min-width: 130px;
+}
+
+.action-btn:hover {
+    opacity: 0.85;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .login-container {
+        padding: 22px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+
+}

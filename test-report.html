@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Report Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>🏥 MediCare</h2>
+
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="patient.html">👥 Patients</a>
+        <a href="doctor.html">🩺 Doctors</a>
+        <a class="active" href="test-report.html">📋 Test Reports</a>
+        <a href="#" onclick="logout()">🚪 Logout</a>
+    </div>
+
+    <div class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Test Reports</h1>
+                <p>Manage Patient Medical Test Reports</p>
+            </div>
+
+            <div class="admin">👤 Admin</div>
+        </header>
+
+        <section class="form-section">
+
+            <h2>Add New Test Report</h2>
+
+            <form id="reportForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Patient Name</label>
+                        <select id="reportPatient" required>
+                            <option value="">Select Patient</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Test Name</label>
+                        <select id="testName" required>
+                            <option value="">Select Test</option>
+                            <option>CBC</option>
+                            <option>Blood Sugar</option>
+                            <option>Urine Test</option>
+                            <option>X-Ray</option>
+                            <option>ECG</option>
+                            <option>Ultrasonography</option>
+                            <option>Lipid Profile</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Test Date</label>
+                        <input type="date" id="testDate" required>
+                    </div>
+
+                    <div>
+                        <label>Report Status</label>
+                        <select id="reportStatus" required>
+                            <option value="">Select Status</option>
+                            <option>Pending</option>
+                            <option>Completed</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Result / Notes</label>
+                        <input type="text" id="testResult"
+                               placeholder="Enter test result or notes"
+                               required>
+                    </div>
+
+                    <div>
+                        <label>Doctor Name</label>
+                        <input type="text" id="reportDoctor"
+                               placeholder="Enter doctor name" required>
+                    </div>
+
+                </div>
+
+                <button type="submit">Add Test Report</button>
+
+            </form>
+
+        </section>
+
+        <section class="table-section">
+
+            <div class="section-heading">
+                <h2>Test Report List</h2>
+
+                <input type="search" id="searchReport"
+                       class="search-box"
+                       placeholder="Search report...">
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Patient</th>
+                            <th>Test Name</th>
+                            <th>Test Date</th>
+                            <th>Status</th>
+                            <th>Result / Notes</th>
+                            <th>Doctor</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportList"></tbody>
+                </table>
+            </div>
+
+            <p id="reportEmptyMessage">
+                No test reports available.
+            </p>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
